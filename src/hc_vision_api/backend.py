@@ -21,7 +21,6 @@ class UltralyticsBackend:
 
         from ultralytics import YOLO
 
-        self.weight_path = weight_path
         self.confidence = confidence
         self.iou = iou
         self.image_size = image_size

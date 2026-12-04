@@ -11,7 +11,6 @@ Use Python 3.11 on the inference computer:
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python -m pip install -e ".[dev]"
-Copy-Item .env.example .env
 ```
 
 Start the service:
@@ -20,10 +19,10 @@ Start the service:
 .\.venv\Scripts\hc-vision-api.exe
 ```
 
-The defaults use `C:/Users/desig/Downloads/weights.pt` and listen on port
-`9001`. Configuration is read from environment variables; `.env` can be
-loaded by setting the variables in the shell or by using the supplied start
-script.
+Defaults live in `src/hc_vision_api/constants.py` (weight
+`~/hc_vision_api/weights/weights.pt`, port `7000`). Queue and batch settings
+can be overridden with `HC_VISION_*` environment variables; the supplied start
+script loads them from `.env` when that file exists.
 
 ```powershell
 .\start.ps1
