@@ -4,6 +4,8 @@ from pathlib import Path
 
 HOST = "0.0.0.0"
 PORT = 7000
+BACKEND = "ultralytics"
+ENGINE_PATH = Path.home() / "weights_fp16.engine"
 MODEL_ID = "-v4qph/-j7pjz-4-yolo26n-seg-t1"
 API_KEY = ""
 WEIGHT_PATH = Path.home() / "hc_vision_api" / "weights" / "weights.pt"

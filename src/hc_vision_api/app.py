@@ -21,6 +21,10 @@ BackendFactory = Callable[[Settings], Any]
 
 
 def default_backend_factory(settings: Settings) -> UltralyticsBackend:
+    if settings.backend.lower() == "tensorrt":
+        from .tensorrt_backend import TensorRTBackend
+
+        return TensorRTBackend(settings.engine_path, settings.confidence, settings.image_size)
     return UltralyticsBackend(
         weight_path=settings.weight_path,
         confidence=settings.confidence,

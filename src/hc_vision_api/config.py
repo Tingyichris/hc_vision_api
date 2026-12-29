@@ -24,6 +24,8 @@ class Settings:
     batch_size: int
     batch_wait_ms: float
     max_body_bytes: int
+    backend: str = "ultralytics"
+    engine_path: Path = Path("weights_fp16.engine")
 
     @classmethod
     def from_constants(cls) -> Settings:
@@ -36,6 +38,7 @@ class Settings:
             batch_size=max(1, int(const.BATCH_SIZE)),
             batch_wait_ms=max(0.0, float(const.BATCH_WAIT_MS)),
             max_body_bytes=int(const.MAX_BODY_BYTES),
+            backend=str(const.BACKEND), engine_path=Path(const.ENGINE_PATH),
         )
 
     @classmethod
@@ -64,5 +67,7 @@ class Settings:
                 0.0,
                 float(os.getenv("HC_VISION_BATCH_WAIT_MS", settings.batch_wait_ms)),
             ),
+            backend=os.getenv("HC_VISION_BACKEND", settings.backend),
+            engine_path=Path(os.getenv("HC_VISION_ENGINE_PATH", settings.engine_path)),
         )
 
